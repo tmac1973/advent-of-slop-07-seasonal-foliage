@@ -167,7 +167,7 @@ function resize(): void {
   canvas.width = Math.floor(cssW * dpr);
   canvas.height = Math.floor(cssH * dpr);
   scene.resize(cssW, cssH);
-  pond.resize(cssW, cssH);
+  pond.resize(scene);
   garden.resize(scene);
   paperCanvas = createPaperCanvas(cssW, cssH);
 }
@@ -228,7 +228,7 @@ canvas.addEventListener('pointerdown', (ev) => {
   didSkySwipe = false;
 
   if (scene.isOnPond(x, y)) {
-    pond.addRipple(x, y, 0.88);
+    pond.onPointerTouch(x, y, 0.88);
     audio.playRipple(0.82, clamp(x / cssW, 0, 1), true);
     lastRippleX = x;
     lastRippleY = y;

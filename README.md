@@ -2,7 +2,7 @@
 
 Day 7 of [Advent of AI Slop](https://advent-of-slop.quesma.com) (December 2026): a calm Japanese watercolor pond in a forest clearing.
 
-- **Reactive pond:** Glide or tap across the water to wake calm concentric ripples that gently distort reflections and nudge floating petals and leaves.
+- **Reactive pond & underwater koi:** Glide or tap across the water to wake calm concentric ripples that gently distort reflections and nudge floating petals and leaves. A small school of translucent watercolor koi (*Nishikigoi*) swims slowly beneath the surface—drifting curiously toward fallen petals, occasionally rising to gently break the surface and wake ripples, and slowing deeper in winter.
 - **Organic procedural growth:** Select a Japanese plant seed—**Sakura** (桜), **Momiji** (紅葉), **Take** (竹), **Matsu** (松), **Ichō** (銀杏), **Yanagi** (柳), or **Susuki** (芒)—and touch the far bank to plant it, or summon **Wind (風)** (button or horizontal swipe across the sky) to drift random wild seeds onto the mossy shore.
 - **Slow four-season cycle:** Spring blossoms (*hanafubuki*), lush summer greens, blazing autumn foliage, winter snowfall, and spring re-budding drift gently over time, with falling petals, leaves, and snowflakes creating ripples as they kiss the water.
 - **Procedural soundscape:** Subtle Web Audio water droplets tuned to a Japanese pentatonic scale, soft breeze washes, distant wind chimes, and papery brush-plant foley (toggleable).

@@ -2,6 +2,7 @@
 // wind-blown seeds, visible breeze wisps, and winter snowfall.
 
 import { clamp, darkenRgb, lerp, rgbToCss, smoothstep, type RGB } from './math';
+import { KoiSchool } from './koi';
 import {
   drawBotanicalLeaf,
   SPECIES_LIST,
@@ -106,6 +107,7 @@ export class PondWorld {
   private seeds: DriftingSeed[] = [];
   private wisps: WindWisp[] = [];
   private snowflakes: Snowflake[] = [];
+  private koi = new KoiSchool();
 
   /** Smooth current wind strength (0 = calm, ~1 = gentle gust) */
   windStrength = 0;
@@ -126,9 +128,17 @@ export class PondWorld {
     this.reflCtx = ctx;
   }
 
-  resize(width: number, height: number): void {
-    this.reflCanvas.width = Math.max(1, Math.floor(width * this.reflScale));
-    this.reflCanvas.height = Math.max(1, Math.floor(height * this.reflScale));
+  resize(scene: ClearingScene): void {
+    this.reflCanvas.width = Math.max(1, Math.floor(scene.width * this.reflScale));
+    this.reflCanvas.height = Math.max(1, Math.floor(scene.height * this.reflScale));
+    this.koi.resize(scene);
+  }
+
+  onPointerTouch(x: number, y: number, strength = 0.88): void {
+    this.addRipple(x, y, strength);
+    if (strength >= 0.5) {
+      this.koi.onPondInterest(x, y, false);
+    }
   }
 
   clearDynamic(): void {
@@ -360,6 +370,7 @@ export class PondWorld {
         const onPond = lf.x >= 0 && lf.x <= scene.width && scene.isOnPond(lf.x, lf.y);
         if (onPond) {
           this.addRipple(lf.x, lf.y, lf.kind === 'maple_leaf' || lf.kind === 'ginkgo_leaf' ? 0.52 : 0.38, lf.color);
+          this.koi.onPondInterest(lf.x, lf.y, true);
           cb.onWaterContact(0.32, clamp(lf.x / Math.max(1, scene.width), 0, 1));
           if (this.floatingLeaves.length > 68) this.floatingLeaves.shift();
           this.floatingLeaves.push({
@@ -408,7 +419,13 @@ export class PondWorld {
       fl.angle += fl.spin * dt;
     }
 
-    // 7) Gentle winter snowfall -> cold delicate ripples when flakes kiss the water!
+    // 7) Update underwater koi school — calm swimming & occasional surface breaks waking ripples!
+    this.koi.update(dt, scene, season, (ev) => {
+      this.addRipple(ev.x, ev.y, ev.strength, ev.tint);
+      cb.onWaterContact(ev.strength * 0.58, clamp(ev.x / Math.max(1, scene.width), 0, 1));
+    });
+
+    // 8) Gentle winter snowfall -> cold delicate ripples when flakes kiss the water!
     if (season.snowfall > 0.04) {
       this.snowAccumulator += dt * season.snowfall * 14;
       while (this.snowAccumulator >= 1 && this.snowflakes.length < 72) {
@@ -536,6 +553,9 @@ export class PondWorld {
 
     // Glaze translucent seasonal watercolor pond wash over the reflection
     scene.drawPondWash(ctx, season);
+
+    // Subtle underwater koi gliding beneath the surface (deep fish muted, rising fish clearer)
+    this.koi.draw(ctx, scene, season);
 
     // Soft darkened shoreline water-edge reflection shadow
     ctx.beginPath();
