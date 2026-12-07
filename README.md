@@ -1,32 +1,29 @@
-# My Advent of AI Slop entry
+# Shiki no Ike (四季の池) — Seasonal Foliage
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 7 of [Advent of AI Slop](https://advent-of-slop.quesma.com) (December 2026): a calm Japanese watercolor pond in a forest clearing.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+- **Reactive pond:** Glide or tap across the water to wake calm concentric ripples that gently distort reflections and nudge floating petals and leaves.
+- **Organic procedural growth:** Select a Japanese plant seed—**Sakura** (桜), **Momiji** (紅葉), **Take** (竹), **Matsu** (松), **Ichō** (銀杏), **Yanagi** (柳), or **Susuki** (芒)—and touch the far bank to plant it, or summon **Wind (風)** (button or horizontal swipe across the sky) to drift random wild seeds onto the mossy shore.
+- **Slow four-season cycle:** Spring blossoms (*hanafubuki*), lush summer greens, blazing autumn foliage, winter snowfall, and spring re-budding drift gently over time, with falling petals, leaves, and snowflakes creating ripples as they kiss the water.
+- **Procedural soundscape:** Subtle Web Audio water droplets tuned to a Japanese pentatonic scale, soft breeze washes, distant wind chimes, and papery brush-plant foley (toggleable).
 
-## Publishing
+## Sources
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+All visuals (cold-press washi paper texture, dry-brush strokes, watercolor washes, procedural flora, pond reflections) and audio (Web Audio API synthesis) are generated entirely in the browser with no external images, fonts, or audio assets.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- Watercolor brush grammar & rendering inspiration: [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) (`styles/watercolor/STYLE.md`)
+- Project template: [QuesmaOrg/advent-of-slop-template](https://github.com/QuesmaOrg/advent-of-slop-template)
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
+- **Model:** Gemini 4 Neon (High)
+- **Agent:** Antigravity
+- **Tokens used:** ~65k tokens (interactive scoping, watercolor & procedural growth implementation, browser visual QA & polish, deployment)
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Development
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```

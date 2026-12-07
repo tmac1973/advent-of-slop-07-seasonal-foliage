@@ -1,0 +1,276 @@
+:root {
+  --washi: rgba(246, 240, 228, 0.8);
+  --washi-strong: rgba(247, 241, 230, 0.92);
+  --ink: #2b2520;
+  --ink-soft: rgba(43, 37, 32, 0.64);
+  --ink-line: rgba(66, 54, 43, 0.16);
+  --hanko: #bc3a2b;
+  --hanko-soft: rgba(188, 58, 43, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f4ede0;
+  color: var(--ink);
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#pond-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#pond-canvas.cursor-water {
+  cursor: pointer;
+}
+
+/* Field-journal top-left annotation (respects Advent badge in top-right) */
+.journal-note {
+  position: fixed;
+  top: 1.15rem;
+  left: 1.35rem;
+  z-index: 10;
+  pointer-events: none;
+  max-width: min(360px, 60vw);
+  text-shadow: 0 0 12px rgba(244, 237, 224, 0.95), 0 0 4px rgba(244, 237, 224, 0.95);
+}
+
+.journal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.hanko-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 1.5px solid var(--hanko);
+  border-radius: 3px;
+  color: var(--hanko);
+  font-size: 0.85rem;
+  line-height: 1;
+  background: rgba(244, 237, 224, 0.55);
+  flex: none;
+}
+
+.journal-title {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.journal-season {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.07em;
+  color: var(--ink-soft);
+}
+
+.journal-hint {
+  margin-top: 0.38rem;
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  transition: opacity 1.4s ease;
+}
+
+.journal-hint.faded {
+  opacity: 0.35;
+}
+
+/* Serene floating washi toolbar along the bottom edge */
+.zen-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.42rem 0.62rem;
+  border-radius: 999px;
+  background: var(--washi);
+  border: 1px solid var(--ink-line);
+  box-shadow: 0 6px 26px rgba(42, 34, 26, 0.1), inset 0 1px 0 rgba(255, 252, 245, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.zen-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 0.22rem;
+  flex: none;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 1.6rem;
+  background: var(--ink-line);
+  margin: 0 0.15rem;
+  flex: none;
+}
+
+.seed-btn,
+.action-btn,
+.season-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease, color 180ms ease;
+}
+
+.seed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.32rem 0.56rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.seed-btn:hover {
+  background: rgba(66, 54, 43, 0.06);
+}
+
+.seed-btn.active {
+  background: var(--washi-strong);
+  border-color: var(--hanko);
+  box-shadow: 0 1px 6px var(--hanko-soft);
+}
+
+.seed-dot {
+  width: 0.54rem;
+  height: 0.54rem;
+  border-radius: 50%;
+  flex: none;
+  opacity: 0.88;
+  box-shadow: 0 0 0 1px rgba(43, 37, 32, 0.18);
+}
+
+.seed-kanji {
+  font-size: 0.84rem;
+  line-height: 1;
+}
+
+.seed-label {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.seed-btn.active .seed-label {
+  color: var(--ink);
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.34rem 0.68rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  border-color: var(--ink-line);
+  background: rgba(255, 252, 245, 0.45);
+}
+
+.action-btn:hover {
+  background: var(--washi-strong);
+  border-color: rgba(66, 54, 43, 0.32);
+}
+
+.action-btn:active {
+  transform: scale(0.97);
+}
+
+.action-btn.wind-btn {
+  border-color: rgba(71, 98, 106, 0.32);
+}
+
+.action-btn.wind-btn:hover {
+  border-color: rgba(71, 98, 106, 0.58);
+  background: rgba(236, 243, 243, 0.85);
+}
+
+.action-btn.icon-only {
+  padding: 0.34rem 0.52rem;
+  min-width: 2rem;
+  justify-content: center;
+}
+
+.action-btn.muted {
+  opacity: 0.52;
+}
+
+.season-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  position: relative;
+}
+
+.season-btn:hover {
+  background: rgba(66, 54, 43, 0.06);
+  color: var(--ink);
+}
+
+.season-btn.active {
+  color: var(--hanko);
+  font-weight: 600;
+  background: var(--hanko-soft);
+  border-color: rgba(188, 58, 43, 0.32);
+}
+
+@media (max-width: 860px) {
+  .seed-label {
+    display: none;
+  }
+  .seed-btn {
+    padding: 0.34rem 0.46rem;
+  }
+  .zen-dock {
+    bottom: 0.65rem;
+    padding: 0.36rem 0.48rem;
+    gap: 0.3rem;
+  }
+  .journal-note {
+    top: 2.3rem;
+    left: 0.85rem;
+  }
+}
